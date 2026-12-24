@@ -1,6 +1,15 @@
-/* Include the document scroller, margins and dialogs in the touch policy. */
+/* Locally hosted Inter, Latin subset, variable weights 400–900. SIL OFL 1.1. */
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Allow native scrolling and pinch zoom. */
 html, body {
-  touch-action: pan-x pan-y;
+  touch-action: manipulation;
 }
 .public-site {
   --paper: var(--color-paper);
@@ -11,18 +20,18 @@ html, body {
   background: var(--paper);
   color: var(--ink);
   min-height: 100vh;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Inter, Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   --gutter: var(--space-1);
-  --text-small: clamp(0.75rem, 0.7rem + 0.12vw, 1rem);
+  --text-small: clamp(0.875rem, 0.8rem + 0.12vw, 1rem);
   --text-ui: clamp(0.875rem, 0.8rem + 0.15vw, 1.125rem);
   --text-body: clamp(1rem, 0.9rem + 0.2vw, 1.375rem);
   --content-space: var(--space-1);
   --section-space: var(--content-space);
   font-size: var(--text-body);
   overflow-wrap: anywhere;
-  /* Keep touch scrolling, without pinch or double-tap page zoom. */
-  touch-action: pan-x pan-y;
+  /* Keep touch scrolling and native pinch zoom. */
+  touch-action: manipulation;
 }
 /* Long presses must not select animated copy on touch-first devices. */
 @media (hover: none) and (pointer: coarse) {
